@@ -1,0 +1,162 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Open Sans', sans-serif;
+}
+
+/* IMPORTANDO FONTE */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+
+/* CORES PADRÃO */
+:root {
+  --laranja-principal: #FF6B00;
+  --laranja-claro: #F7AD85;
+  --branco: #FFFFFF;
+  --roxo: #6C3BFF;
+  --cinza-bg: #f5f5f5;
+  --texto: #222;
+}
+
+/* BODY */
+body {
+  background: var(--cinza-bg);
+  color: var(--texto);
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hero h1 {
+  font-size: 27pt;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 25pt;
+  font-weight: 400;
+  color: #555;
+}
+
+/* FORM */
+.form-section {
+  background: var(--laranja-principal);
+  width: 90%;
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 20px;
+  color: white;
+}
+
+.form-section h2 {
+  margin-bottom: 15px;
+}
+
+/* INPUTS */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input, select {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: var(--laranja-claro);
+  color: white;
+  font-weight: 600;
+}
+
+input::placeholder {
+  color: #fff;
+  opacity: 0.8;
+}
+
+/* BOTÃO */
+button {
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: var(--branco);
+  color: var(--laranja-principal);
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: var(--roxo);
+  color: white;
+}
+
+/* MENSAGEM */
+#msg {
+  margin-top: 10px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* BOARD */
+.board {
+  width: 90%;
+  margin: 20px auto;
+}
+
+.board h2 {
+  text-align: center;
+  font-size: 27pt;
+  margin-bottom: 20px;
+}
+
+/* LISTA */
+.task-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+/* CARD */
+.task {
+  background: var(--branco);
+  padding: 15px;
+  border-radius: 15px;
+  width: 220px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.task h3 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.task p {
+  font-size: 14px;
+  color: #666;
+}
+
+.task span {
+  display: block;
+  margin: 10px 0;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* BOTÃO EXCLUIR */
+.task button {
+  background: var(--laranja-principal);
+  color: white;
+  width: 100%;
+}
+
+.task button:hover {
+  background: red;
+}

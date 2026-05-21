@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="estilizar.css"/>
+</head>
+
+<body>
+  <header class="hero">
+    <h1>Suas tarefas precisam de organização</h1>
+    <p>Transforme sua rotina com um sistema simples de tarefas</p>
+  </header>
+
+  <!-- FORMULÁRIO -->
+  <section class="form-section">
+    <h2>Cadastrar usuário e tarefa</h2>
+
+    <form id="taskForm">
+      <input type="text" id="name" placeholder="Nome completo" />
+      <input type="email" id="email" placeholder="E-mail" />
+
+      <select id="category">
+        <option value="">Categoria</option>
+        <option value="Estudo">Estudo</option>
+        <option value="Trabalho">Trabalho</option>
+        <option value="Pessoal">Pessoal</option>
+      </select>
+
+      <input type="text" id="taskTitle" placeholder="Título da tarefa" />
+
+      <button type="submit">Cadastrar</button>
+    </form>
+
+    <div id="msg"></div>
+  </section>
+
+  <!-- LISTA DE TAREFAS -->
+  <section class="board">
+    <h2>Minhas tarefas</h2>
+    <div id="taskList" class="task-list"></div>
+  </section>
+
+  <script>
+    "use strict";
+
+    // =========================
+    // CLASSES
+    // =========================
+    class Task {
+      constructor(title, category) {
+        this.title = title;
+        this.category = category;
+      }
+
+      describe() {
+        return `${this.title} - ${this.category}`;
+      }
+    }
+
+    // HERANÇA
+    class ImportantTask extends Task {
+      constructor(title, category, priority) {
+        super(title, category);
+        this.priority = priority;
+      }
+    }
+
+    // =========================
+    // ARRAY DE TAREFAS
+    // =========================
+    let tasks = [];
+
+    // =========================
+    // DOM
+    // =========================
+    const form = document.getElementById("taskForm");
+    const taskList = document.querySelector("#taskList");
+    const msg = document.getElementById("msg");
+
+    // =========================
+    // VALIDAR FORMULÁRIO
+    // =========================
+    const validateForm = (name, email, title, category) => {
+      if (!name || !email || !title || !category) {
+        throw new Error("Preencha todos os campos!");
+      }
+      return true;
+    };
+
+    // =========================
+    // CADASTRAR
+    // =========================
+    const addTask = (task) => {
+      tasks.push(task);
+      renderTasks();
+    };
+
+    // =========================
+    // REMOVER
+    // =========================
+    const removeTask = (index) => {
+      tasks.splice(index, 1);
+      renderTasks();
+    };
+
+    // =========================
+    // LISTAR
+    // =========================
+    const renderTasks = () => {
+      taskList.innerHTML = "";
+
+      // for
+      for (let i = 0; i < tasks.length; i++) {}
+
+      // for of
+      let index = 0;
+      for (let task of tasks) {
+        const div = document.createElement("div");
+
+        // ternário
+        const priority = task.priority ? "🔥 Alta" : "Normal";
+
+        div.classList.add("task");
+        div.innerHTML = `
+          <h3>${task.title}</h3>
+          <p>${task.category}</p>
+          <span>${priority}</span>
+          <button onclick="deleteTask(${index})">Excluir</button>
+        `;
+
+        taskList.appendChild(div);
+        index++;
+      }
+
+      // while (exemplo obrigatório)
+      let i = 0;
+      while (i < 1) {
+        i++;
+      }
+    };
+
+    // função global para botão
+    window.deleteTask = (index) => {
+      try {
+        if (index < 0) throw new Error("Índice inválido!");
+        removeTask(index);
+        msg.textContent = "Tarefa removida com sucesso!";
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    };
+
+    // =========================
+    // SWITCH (categoria)
+    // =========================
+    const checkCategory = (category) => {
+      switch (category) {
+        case "Estudo":
+          return true;
+        case "Trabalho":
+          return true;
+        case "Pessoal":
+          return true;
+        default:
+          return false;
+      }
+    };
+
+    // =========================
+    // SUBMIT
+    // =========================
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      try {
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const category = document.getElementById("category").value;
+        const title = document.getElementById("taskTitle").value;
+
+        validateForm(name, email, title, category);
+
+        if (!checkCategory(category)) {
+          throw new Error("Categoria inválida!");
+        }
+
+        // spread operator + objeto
+        const task = new ImportantTask(title, category, true);
+        addTask({ ...task });
+
+        msg.textContent = "Tarefa cadastrada com sucesso!";
+        form.reset();
+
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>
